@@ -1,0 +1,270 @@
+{
+  "source": "BikeDekho 'price in Delhi' pages",
+  "pricesAsOf": "2026-12",
+  "city": "Delhi",
+  "makes": [
+    {
+      "id": "hero",
+      "name": "Hero",
+      "models": [
+        {
+          "id": "hero-splendor-plus",
+          "name": "Splendor Plus",
+          "segment": "commuter",
+          "variants": [
+            { "id": "hero-splendor-plus-standard", "name": "Standard", "exShowroom": 78912, "registration": 7382, "insurance": 6224 },
+            { "id": "hero-splendor-plus-i3s", "name": "i3S", "exShowroom": 80045, "registration": 7473, "insurance": 6249 },
+            { "id": "hero-splendor-plus-special", "name": "Special Edition", "exShowroom": 81666, "registration": 7603, "insurance": 6283 }
+          ]
+        },
+        {
+          "id": "hero-hf-deluxe",
+          "name": "HF Deluxe",
+          "segment": "commuter",
+          "variants": [
+            { "id": "hero-hf-deluxe-all-black", "name": "All Black", "exShowroom": 59477, "registration": 4638, "insurance": 5810 },
+            { "id": "hero-hf-deluxe-kick-cast", "name": "Kick Cast", "exShowroom": 63877, "registration": 6180, "insurance": 5904 },
+            { "id": "hero-hf-deluxe-self-cast", "name": "Self Cast", "exShowroom": 68792, "registration": 6573, "insurance": 6009 },
+            { "id": "hero-hf-deluxe-i3s-cast", "name": "i3S Cast", "exShowroom": 72792, "registration": 6893, "insurance": 6094 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honda",
+      "name": "Honda",
+      "models": [
+        {
+          "id": "honda-activa",
+          "name": "Activa 110",
+          "segment": "commuter",
+          "variants": [
+            { "id": "honda-activa-std", "name": "STD", "exShowroom": 76358, "registration": 7178, "insurance": 6170 },
+            { "id": "honda-activa-dlx", "name": "DLX", "exShowroom": 87011, "registration": 8030, "insurance": 6397 },
+            { "id": "honda-activa-h-smart", "name": "H-Smart", "exShowroom": 91482, "registration": 8388, "insurance": 6492 }
+          ]
+        },
+        {
+          "id": "honda-activa-125",
+          "name": "Activa 125",
+          "segment": "commuter",
+          "launchYear": 2014,
+          "variants": [
+            { "id": "honda-activa-125-dlx", "name": "DLX", "exShowroom": 91679, "registration": 8404, "insurance": 6496 },
+            { "id": "honda-activa-125-h-smart", "name": "H-Smart", "exShowroom": 96122, "registration": 8759, "insurance": 6591 }
+          ]
+        },
+        {
+          "id": "honda-sp-125",
+          "name": "SP 125",
+          "segment": "commuter",
+          "launchYear": 2019,
+          "variants": [
+            { "id": "honda-sp-125-std", "name": "STD", "exShowroom": 90498, "registration": 8309, "insurance": 6471 },
+            { "id": "honda-sp-125-dlx", "name": "DLX", "exShowroom": 98086, "registration": 8916, "insurance": 6633 }
+          ]
+        },
+        {
+          "id": "honda-shine",
+          "name": "Shine 125",
+          "segment": "commuter",
+          "launchYear": 2006,
+          "variants": [
+            { "id": "honda-shine-drum", "name": "Drum", "exShowroom": 83422, "registration": 7743, "insurance": 6320 },
+            { "id": "honda-shine-disc", "name": "Disc", "exShowroom": 87782, "registration": 8092, "insurance": 6413 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tvs",
+      "name": "TVS",
+      "models": [
+        {
+          "id": "tvs-jupiter",
+          "name": "Jupiter 110",
+          "segment": "commuter",
+          "launchYear": 2013,
+          "variants": [
+            { "id": "tvs-jupiter-drum", "name": "Drum", "exShowroom": 75250, "registration": 7090, "insurance": 6516 },
+            { "id": "tvs-jupiter-drum-alloy", "name": "Drum Alloy", "exShowroom": 77925, "registration": 7304, "insurance": 6567 },
+            { "id": "tvs-jupiter-smartxonnect-drum", "name": "SmartXonnect Drum", "exShowroom": 84925, "registration": 7864, "insurance": 6162 },
+            { "id": "tvs-jupiter-smartxonnect-disc", "name": "SmartXonnect Disc", "exShowroom": 87525, "registration": 8072, "insurance": 6212 }
+          ]
+        },
+        {
+          "id": "tvs-ntorq-125",
+          "name": "NTORQ 125",
+          "segment": "commuter",
+          "launchYear": 2018,
+          "variants": [
+            { "id": "tvs-ntorq-125-disc", "name": "Disc", "exShowroom": 84850, "registration": 7858, "insurance": 6161 },
+            { "id": "tvs-ntorq-125-race", "name": "Race Edition", "exShowroom": 90300, "registration": 8294, "insurance": 6265 },
+            { "id": "tvs-ntorq-125-race-xp", "name": "Race XP", "exShowroom": 96023, "registration": 8751, "insurance": 6374 },
+            { "id": "tvs-ntorq-125-xt", "name": "XT", "exShowroom": 103000, "registration": 9310, "insurance": 6507 }
+          ]
+        },
+        {
+          "id": "tvs-raider",
+          "name": "Raider 125",
+          "segment": "commuter",
+          "launchYear": 2021,
+          "variants": [
+            { "id": "tvs-raider-drum", "name": "Drum", "exShowroom": 84990, "registration": 7869, "insurance": 6702 },
+            { "id": "tvs-raider-single-seat", "name": "Single Seat", "exShowroom": 90800, "registration": 8334, "insurance": 6814 },
+            { "id": "tvs-raider-split-seat", "name": "Split Seat", "exShowroom": 95350, "registration": 8698, "insurance": 6901 },
+            { "id": "tvs-raider-sxc-dual-disc", "name": "SXC Dual Disc", "exShowroom": 101050, "registration": 9154, "insurance": 7010 },
+            { "id": "tvs-raider-tft-dual-disc", "name": "TFT Dual Disc", "exShowroom": 103900, "registration": 9382, "insurance": 7065 }
+          ]
+        },
+        {
+          "id": "tvs-apache-rtr-160-4v",
+          "name": "Apache RTR 160 4V",
+          "segment": "premium",
+          "launchYear": 2018,
+          "variants": [
+            { "id": "tvs-apache-rtr-160-4v-rm-disc", "name": "RM Disc", "exShowroom": 120190, "registration": 10685, "insurance": 10711 },
+            { "id": "tvs-apache-rtr-160-4v-single-abs", "name": "Single Channel ABS", "exShowroom": 127690, "registration": 11285, "insurance": 11788 },
+            { "id": "tvs-apache-rtr-160-4v-dual-abs-usd", "name": "Dual Channel ABS USD", "exShowroom": 133540, "registration": 11753, "insurance": 11906 },
+            { "id": "tvs-apache-rtr-160-4v-tft", "name": "TFT", "exShowroom": 142240, "registration": 12449, "insurance": 12081 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bajaj",
+      "name": "Bajaj",
+      "models": [
+        {
+          "id": "bajaj-pulsar-150",
+          "name": "Pulsar 150",
+          "segment": "premium",
+          "variants": [
+            { "id": "bajaj-pulsar-150-single-disc", "name": "Single Disc", "exShowroom": 116295, "registration": 10373, "insurance": 7021 },
+            { "id": "bajaj-pulsar-150-twin-disc", "name": "Twin Disc", "exShowroom": 123328, "registration": 10936, "insurance": 7170 },
+            { "id": "bajaj-pulsar-150-twin-disc-split", "name": "Twin Disc Split Seat", "exShowroom": 124449, "registration": 11025, "insurance": 7194 }
+          ]
+        },
+        {
+          "id": "bajaj-pulsar-n160",
+          "name": "Pulsar N160",
+          "segment": "premium",
+          "launchYear": 2022,
+          "variants": [
+            { "id": "bajaj-pulsar-n160-sd-usd", "name": "Single Disc USD", "exShowroom": 122106, "registration": 10838, "insurance": 10743 },
+            { "id": "bajaj-pulsar-n160-td-usd-single", "name": "Twin Disc USD Single Seat", "exShowroom": 125104, "registration": 11078, "insurance": 10794 },
+            { "id": "bajaj-pulsar-n160-td-usd-split", "name": "Twin Disc USD Split Seat", "exShowroom": 131771, "registration": 11611, "insurance": 10906 }
+          ]
+        },
+        {
+          "id": "bajaj-pulsar-ns200",
+          "name": "Pulsar NS200",
+          "segment": "premium",
+          "launchYear": 2012,
+          "variants": [
+            { "id": "bajaj-pulsar-ns200-dual-usd", "name": "Dual Channel USD", "exShowroom": 160374, "registration": 13899, "insurance": 11387 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield",
+      "name": "Royal Enfield",
+      "models": [
+        {
+          "id": "re-hunter-350",
+          "name": "Hunter 350",
+          "segment": "premium",
+          "launchYear": 2022,
+          "variants": [
+            { "id": "re-hunter-350-base", "name": "Base", "exShowroom": 137640, "registration": 12081, "insurance": 11005 },
+            { "id": "re-hunter-350-base-premium", "name": "Base Premium", "exShowroom": 152235, "registration": 13248, "insurance": 11250 },
+            { "id": "re-hunter-350-mid", "name": "Mid", "exShowroom": 167703, "registration": 14486, "insurance": 11510 },
+            { "id": "re-hunter-350-top", "name": "Top", "exShowroom": 172445, "registration": 14865, "insurance": 11590 }
+          ]
+        },
+        {
+          "id": "re-classic-350",
+          "name": "Classic 350",
+          "segment": "premium",
+          "launchYear": 2009,
+          "variants": [
+            { "id": "re-classic-350-redditch", "name": "Redditch", "exShowroom": 188934, "registration": 16184, "insurance": 11867 },
+            { "id": "re-classic-350-heritage", "name": "Heritage", "exShowroom": 196227, "registration": 16768, "insurance": 11990 },
+            { "id": "re-classic-350-heritage-premium", "name": "Heritage Premium", "exShowroom": 200633, "registration": 17120, "insurance": 12064 },
+            { "id": "re-classic-350-signals", "name": "Signals", "exShowroom": 212370, "registration": 18059, "insurance": 12261 },
+            { "id": "re-classic-350-dark", "name": "Dark", "exShowroom": 221179, "registration": 18764, "insurance": 12409 },
+            { "id": "re-classic-350-chrome", "name": "Chrome", "exShowroom": 226069, "registration": 19155, "insurance": 12492 }
+          ]
+        },
+        {
+          "id": "re-bullet-350",
+          "name": "Bullet 350",
+          "segment": "premium",
+          "variants": [
+            { "id": "re-bullet-350-military", "name": "Military", "exShowroom": 166981, "registration": 14428, "insurance": 11498 },
+            { "id": "re-bullet-350-battalion", "name": "Battalion", "exShowroom": 168177, "registration": 14524, "insurance": 11518 },
+            { "id": "re-bullet-350-standard", "name": "Standard", "exShowroom": 193273, "registration": 16531, "insurance": 11940 },
+            { "id": "re-bullet-350-black-gold", "name": "Black Gold", "exShowroom": 211250, "registration": 17970, "insurance": 12242 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suzuki",
+      "name": "Suzuki",
+      "models": [
+        {
+          "id": "suzuki-access-125",
+          "name": "Access 125",
+          "segment": "commuter",
+          "launchYear": 2007,
+          "variants": [
+            { "id": "suzuki-access-125-standard", "name": "Standard", "exShowroom": 83086, "registration": 7716, "insurance": 6313 },
+            { "id": "suzuki-access-125-special", "name": "Special", "exShowroom": 89929, "registration": 8264, "insurance": 6459 },
+            { "id": "suzuki-access-125-ride-connect", "name": "Ride Connect", "exShowroom": 92127, "registration": 8440, "insurance": 6506 },
+            { "id": "suzuki-access-125-ride-connect-abs", "name": "Ride Connect ABS", "exShowroom": 98432, "registration": 8944, "insurance": 6640 },
+            { "id": "suzuki-access-125-ride-connect-tft-abs", "name": "Ride Connect TFT ABS", "exShowroom": 103780, "registration": 9372, "insurance": 6754 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yamaha",
+      "name": "Yamaha",
+      "models": [
+        {
+          "id": "yamaha-r15-v4",
+          "name": "R15 V4",
+          "segment": "premium",
+          "launchYear": 2021,
+          "variants": [
+            { "id": "yamaha-r15-v4-std", "name": "Without Quickshifter", "exShowroom": 177120, "registration": 15239, "insurance": 11668 },
+            { "id": "yamaha-r15-v4-quickshifter", "name": "With Quickshifter", "exShowroom": 181770, "registration": 15611, "insurance": 11747 },
+            { "id": "yamaha-r15-v4-m", "name": "M Metallic Grey", "exShowroom": 192600, "registration": 16478, "insurance": 11929 }
+          ]
+        },
+        {
+          "id": "yamaha-mt-15",
+          "name": "MT-15",
+          "segment": "premium",
+          "launchYear": 2019,
+          "variants": [
+            { "id": "yamaha-mt-15-std", "name": "Standard", "exShowroom": 167880, "registration": 14500, "insurance": 11513 },
+            { "id": "yamaha-mt-15-dlx", "name": "DLX", "exShowroom": 178000, "registration": 15310, "insurance": 11683 }
+          ]
+        },
+        {
+          "id": "yamaha-fzs-fi-v4",
+          "name": "FZS-FI V4",
+          "segment": "premium",
+          "launchYear": 2023,
+          "variants": [
+            { "id": "yamaha-fzs-fi-v4-std", "name": "STD", "exShowroom": 119846, "registration": 10657, "insurance": 6828 },
+            { "id": "yamaha-fzs-fi-v4-dlx", "name": "Deluxe", "exShowroom": 120304, "registration": 10694, "insurance": 6836 }
+          ]
+        }
+      ]
+    }
+  ]
+}
