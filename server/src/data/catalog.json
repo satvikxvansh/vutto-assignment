@@ -11,6 +11,7 @@
           "id": "hero-splendor-plus",
           "name": "Splendor Plus",
           "segment": "commuter",
+          "demandFactor": 0.98,
           "variants": [
             { "id": "hero-splendor-plus-standard", "name": "Standard", "exShowroom": 78912, "registration": 7382, "insurance": 6224 },
             { "id": "hero-splendor-plus-i3s", "name": "i3S", "exShowroom": 80045, "registration": 7473, "insurance": 6249 },
@@ -21,6 +22,7 @@
           "id": "hero-hf-deluxe",
           "name": "HF Deluxe",
           "segment": "commuter",
+          "demandFactor": 1.05,
           "variants": [
             { "id": "hero-hf-deluxe-all-black", "name": "All Black", "exShowroom": 59477, "registration": 4638, "insurance": 5810 },
             { "id": "hero-hf-deluxe-kick-cast", "name": "Kick Cast", "exShowroom": 63877, "registration": 6180, "insurance": 5904 },
@@ -38,6 +40,7 @@
           "id": "honda-activa",
           "name": "Activa 110",
           "segment": "commuter",
+          "demandFactor": 0.95,
           "variants": [
             { "id": "honda-activa-std", "name": "STD", "exShowroom": 76358, "registration": 7178, "insurance": 6170 },
             { "id": "honda-activa-dlx", "name": "DLX", "exShowroom": 87011, "registration": 8030, "insurance": 6397 },
@@ -48,6 +51,7 @@
           "id": "honda-activa-125",
           "name": "Activa 125",
           "segment": "commuter",
+          "demandFactor": 0.96,
           "launchYear": 2014,
           "variants": [
             { "id": "honda-activa-125-dlx", "name": "DLX", "exShowroom": 91679, "registration": 8404, "insurance": 6496 },
@@ -58,6 +62,7 @@
           "id": "honda-sp-125",
           "name": "SP 125",
           "segment": "commuter",
+          "demandFactor": 0.97,
           "launchYear": 2019,
           "variants": [
             { "id": "honda-sp-125-std", "name": "STD", "exShowroom": 90498, "registration": 8309, "insurance": 6471 },
@@ -84,6 +89,7 @@
           "id": "tvs-jupiter",
           "name": "Jupiter 110",
           "segment": "commuter",
+          "demandFactor": 0.98,
           "launchYear": 2013,
           "variants": [
             { "id": "tvs-jupiter-drum", "name": "Drum", "exShowroom": 75250, "registration": 7090, "insurance": 6516 },
@@ -96,6 +102,7 @@
           "id": "tvs-ntorq-125",
           "name": "NTORQ 125",
           "segment": "commuter",
+          "demandFactor": 1.01,
           "launchYear": 2018,
           "variants": [
             { "id": "tvs-ntorq-125-disc", "name": "Disc", "exShowroom": 84850, "registration": 7858, "insurance": 6161 },
@@ -108,6 +115,7 @@
           "id": "tvs-raider",
           "name": "Raider 125",
           "segment": "commuter",
+          "demandFactor": 1.02,
           "launchYear": 2021,
           "variants": [
             { "id": "tvs-raider-drum", "name": "Drum", "exShowroom": 84990, "registration": 7869, "insurance": 6702 },
@@ -149,6 +157,7 @@
           "id": "bajaj-pulsar-n160",
           "name": "Pulsar N160",
           "segment": "premium",
+          "demandFactor": 0.94,
           "launchYear": 2022,
           "variants": [
             { "id": "bajaj-pulsar-n160-sd-usd", "name": "Single Disc USD", "exShowroom": 122106, "registration": 10838, "insurance": 10743 },
@@ -175,6 +184,7 @@
           "id": "re-hunter-350",
           "name": "Hunter 350",
           "segment": "premium",
+          "demandFactor": 1.13,
           "launchYear": 2022,
           "variants": [
             { "id": "re-hunter-350-base", "name": "Base", "exShowroom": 137640, "registration": 12081, "insurance": 11005 },
@@ -187,6 +197,7 @@
           "id": "re-classic-350",
           "name": "Classic 350",
           "segment": "premium",
+          "demandFactor": 1.13,
           "launchYear": 2009,
           "variants": [
             { "id": "re-classic-350-redditch", "name": "Redditch", "exShowroom": 188934, "registration": 16184, "insurance": 11867 },
@@ -201,6 +212,7 @@
           "id": "re-bullet-350",
           "name": "Bullet 350",
           "segment": "premium",
+          "demandFactor": 1.19,
           "variants": [
             { "id": "re-bullet-350-military", "name": "Military", "exShowroom": 166981, "registration": 14428, "insurance": 11498 },
             { "id": "re-bullet-350-battalion", "name": "Battalion", "exShowroom": 168177, "registration": 14524, "insurance": 11518 },
@@ -218,6 +230,7 @@
           "id": "suzuki-access-125",
           "name": "Access 125",
           "segment": "commuter",
+          "demandFactor": 0.98,
           "launchYear": 2007,
           "variants": [
             { "id": "suzuki-access-125-standard", "name": "Standard", "exShowroom": 83086, "registration": 7716, "insurance": 6313 },
@@ -237,6 +250,7 @@
           "id": "yamaha-r15-v4",
           "name": "R15 V4",
           "segment": "premium",
+          "demandFactor": 1.03,
           "launchYear": 2021,
           "variants": [
             { "id": "yamaha-r15-v4-std", "name": "Without Quickshifter", "exShowroom": 177120, "registration": 15239, "insurance": 11668 },

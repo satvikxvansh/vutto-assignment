@@ -16,6 +16,12 @@ export interface Model {
   segment: Segment;
   /** Left out for models older than any year we accept. */
   launchYear?: number;
+  /**
+   * How well this model holds its value against the average, fitted to Vutto's listings and limited to 0.8-1.2.
+   * With n listings: 1 + (median of asking price / estimate - 1) * n / (n + 1), so one listing counts for less.
+   * Left out when there are no listings. The Classic 350 has none and uses the Hunter 350's factor.
+   */
+  demandFactor?: number;
   variants: Variant[];
 }
 
