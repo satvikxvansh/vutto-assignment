@@ -3,6 +3,9 @@ import { ApiError, checkHealth, logIn } from './api';
 
 const SLOW_START_MS = 2_500;
 
+/** Also in the README. Shown here because this is a public demo with no private data. */
+const DEMO = { email: 'evaluator@example.com', password: 'vutto-demo' };
+
 interface Props {
   notice: string;
   onLogin: (token: string) => void;
@@ -15,17 +18,21 @@ export function LoginPage({ notice, onLogin }: Props) {
   const [isSending, setIsSending] = useState(false);
   const isWaking = useSlowServerCheck();
 
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
+  const send = async (credentials: typeof DEMO) => {
     setIsSending(true);
     setError(null);
     try {
-      const { token } = await logIn(email, password);
+      const { token } = await logIn(credentials.email, credentials.password);
       onLogin(token);
     } catch (caught) {
       setError(caught as ApiError);
       setIsSending(false);
     }
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    send({ email, password });
   };
 
   return (
@@ -82,6 +89,12 @@ export function LoginPage({ notice, onLogin }: Props) {
         <button className="button" disabled={isSending}>
           {isSending ? 'Logging in…' : 'Log in'}
         </button>
+        <button type="button" className="button button-outline" disabled={isSending} onClick={() => send(DEMO)}>
+          Use the demo account
+        </button>
+        <p className="demo-note">
+          {DEMO.email} / {DEMO.password}
+        </p>
       </form>
     </main>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { EXAMPLES } from './examples';
 import type { Catalog, EstimateRequest, Part, Rating } from './types';
 
 const PARTS: { value: Part; label: string }[] = [
@@ -57,6 +58,27 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
   return (
     <form className="panel bike-form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <h1>Bike details</h1>
+      <div className="examples" role="group" aria-labelledby="examples-label">
+        <p id="examples-label" className="field-hint">
+          Fill in the form, or try an example:
+        </p>
+        {EXAMPLES.map((example) => (
+          <button
+            key={example.label}
+            type="button"
+            className="example"
+            disabled={isPricing}
+            onClick={() => {
+              setMakeId(example.makeId);
+              setModelId(example.modelId);
+              update(example.bike);
+              onSubmit(example.bike);
+            }}
+          >
+            {example.label}
+          </button>
+        ))}
+      </div>
 
       <div className="form-group">
         <SelectField

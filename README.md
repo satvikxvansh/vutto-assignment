@@ -7,26 +7,32 @@ A web app for a Vutto evaluator. Enter what you see when inspecting a bike, and 
 
 Every rupee between the price of a new bike and the final offer is shown as a line with a reason.
 
+## Live demo
+
+**https://vutto-price-estimator.vercel.app**
+
+Choose **Use the demo account** to log in, or enter email `evaluator@example.com` and password `vutto-demo`.
+
+**To see it in 30 seconds**, use the example buttons at the top of the form. There is one for each kind of result:
+
+| Example | What it shows |
+|---|---|
+| Normal quote | Both prices, with every step explained |
+| Doubtful km | A 2019 Activa with only 4,000 km: priced, but with an odometer warning, a wider range and nothing added for low km |
+| Manual review | A 2014 Pulsar that has had a major accident and is close to Delhi's age limit: the price is only a guide, and a person must decide |
+
+The server is on free hosting that sleeps when idle, so the first login can take up to a minute. The app tells you when this is happening.
+
 ![Price for a 2023 Splendor Plus, with the breakdown of both prices](docs/screenshot.png)
 
 **Contents:** [Live demo](#live-demo) · [Features](#features) · [Run it locally](#run-it-locally) · [How pricing works](#how-pricing-works) · [Validation and edge cases](#validation-and-edge-cases) · [API](#api) · [Assumptions](#assumptions) · [Trade-offs](#trade-offs) · [Code guide](#code-guide)
-
-## Live demo
-
-| | |
-|---|---|
-| App | https://vutto-price-estimator.vercel.app |
-| API | https://vutto-assignment.onrender.com/api/v1/health |
-| Email | `evaluator@example.com` |
-| Password | `vutto-demo` |
-
-The server is on free hosting that sleeps when idle, so the first login can take up to a minute. The app tells you when this is happening.
 
 ## Features
 
 - **Two prices, each with a likely range:** a selling price and a maximum buying price.
 - **Full breakdown:** each factor shows its amount, its reason and a bar. The lines always add up exactly to the price.
 - **Three outcomes:** impossible details are rejected, suspicious ones are priced with a warning, and risky bikes are sent for manual review.
+- **Example bikes and one-click demo login**, so you can try it without filling in the form.
 - **No preset answers:** every detail must be chosen, so a skipped question can't raise the offer unnoticed.
 - **Outdated price notice:** if you change the form after getting a price, the app says that the price no longer matches.
 - **20 popular models and 66 variants** from Hero, Honda, TVS, Bajaj, Royal Enfield, Suzuki and Yamaha.
@@ -53,7 +59,7 @@ npm install
 npm run dev
 ```
 
-**3.** Open http://localhost:5173 and log in with the email and password above.
+**3.** Open http://localhost:5173 and log in with the demo account.
 
 **Run the tests** (58 tests)
 
@@ -291,6 +297,7 @@ client/src/
   BikeForm.tsx          the form
   EstimateResult.tsx    prices, warnings and review reasons
   Breakdown.tsx         the line-by-line explanation
+  examples.ts           the three example bikes
   api.ts                all calls to the server
 server/src/
   pricing/rules.ts      every rate and cost, each marked as based on listings or assumed

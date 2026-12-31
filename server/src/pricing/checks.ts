@@ -11,7 +11,7 @@ export function findWarnings(bike: BikeDetails, age: number): Notice[] {
   if (age >= CHECKS.lowKmFromAge && bike.kmDriven < CHECKS.lowKmPerYear * age) {
     warnings.push({
       code: 'low_km',
-      message: `${formatKm(bike.kmDriven)} is very low for a ${age}-year-old bike. Check the odometer against service records. Nothing was added to the price for low km.`,
+      message: `${formatKm(bike.kmDriven)} is very low for a bike that is ${age} years old. Check the odometer against service records. Nothing was added to the price for low km.`,
     });
   }
   if (bike.kmDriven > CHECKS.highKmPerYear * years) {

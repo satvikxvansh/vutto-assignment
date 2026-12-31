@@ -10,6 +10,7 @@ interface Props {
 export function EstimateResult({ estimate, isOutdated }: Props) {
   const { bike, sellingPrice, buyingPrice, breakdown, warnings, reviewReasons, rangePercent } = estimate;
   const needsReview = estimate.status === 'manual_review';
+  const readyLabel = warnings.length > 0 ? 'Quote after checks' : 'Ready to quote';
 
   return (
     <>
@@ -21,7 +22,7 @@ export function EstimateResult({ estimate, isOutdated }: Props) {
 
       <article className="quote" data-outdated={isOutdated}>
         <p className={`ribbon ${needsReview ? 'ribbon-review' : ''}`}>
-          {needsReview ? 'Needs manual review' : 'Ready to quote'}
+          {needsReview ? 'Needs manual review' : readyLabel}
         </p>
         <h2>
           {bike.make} {bike.model}

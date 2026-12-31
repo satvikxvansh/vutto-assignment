@@ -130,6 +130,22 @@ h3 {
   cursor: progress;
 }
 
+.button-outline {
+  border: 1px solid var(--crimson);
+  background: #fff;
+  color: var(--crimson-dark);
+}
+
+.button-outline:hover {
+  background: var(--pink);
+}
+
+.demo-note {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
 .field {
   display: block;
 }
@@ -283,6 +299,37 @@ select.control {
 
 .bike-form h1 {
   font-size: 20px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.examples .field-hint {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.example {
+  flex: 1 1 auto;
+  padding: 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.example:hover {
+  border-color: var(--crimson);
+  color: var(--crimson-dark);
 }
 
 .form-group {
