@@ -15,7 +15,8 @@ Every rupee between the price of a new bike and the final offer is shown as a li
 
 | | |
 |---|---|
-| App | _Link added after deployment_ |
+| App | https://vutto-price-estimator.vercel.app |
+| API | https://vutto-assignment.onrender.com/api/v1/health |
 | Email | `evaluator@example.com` |
 | Password | `vutto-demo` |
 
@@ -312,7 +313,7 @@ To change a price rule, edit `rules.ts`. To add a bike, edit `data/catalog.json`
 | Start command | `npm start` | None |
 | Environment variables | `JWT_SECRET` (long random value), `DEMO_EMAIL`, `DEMO_PASSWORD`, `CLIENT_ORIGIN` (the Vercel address) | `VITE_API_URL` (the Render address) |
 
-Neither address should end with a slash.
+Neither address should end with a slash. `VITE_API_URL` is read when the app is built, so redeploy after changing it.
 
 ### Use of AI
 
