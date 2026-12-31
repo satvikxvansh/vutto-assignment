@@ -6,6 +6,7 @@ import {
   COSTS,
   GST_ON_MARGIN,
   KM,
+  MAX_SHARE_OF_NEW_PRICE,
   OWNER_FACTORS,
   PRICE_STEP,
   PRICING_VERSION,
@@ -105,11 +106,12 @@ function getMarketLines(
     },
   ];
 
+  const newPrice = onRoadPrice(variant);
   const lines: BreakdownLine[] = [
     {
       id: 'new_price',
       label: 'Price of a new one today',
-      amount: onRoadPrice(variant),
+      amount: newPrice,
       detail: 'Delhi on-road price: ex-showroom, registration and insurance.',
     },
   ];
@@ -117,6 +119,14 @@ function getMarketLines(
     const before = total(lines);
     lines.push({ ...line, amount: Math.round(before * factor) - before });
   }
+
+  const cap = Math.round(newPrice * MAX_SHARE_OF_NEW_PRICE);
+  lines.push({
+    id: 'new_price_cap',
+    label: `Limit: ${MAX_SHARE_OF_NEW_PRICE * 100}% of the new price`,
+    amount: Math.min(cap - total(lines), 0),
+    detail: 'Any closer to the new price, and most buyers would choose a new bike.',
+  });
 
   const exact = total(lines);
   lines.push({

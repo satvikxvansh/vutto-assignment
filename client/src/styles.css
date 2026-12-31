@@ -311,10 +311,18 @@ select.control {
   line-height: 41px;
 }
 
+.choice-inline .field-error {
+  margin-left: 72px;
+}
+
 .choice-options {
   display: flex;
   border: 1px solid var(--line);
   border-radius: 32px;
+}
+
+.choice[aria-invalid='true'] .choice-options {
+  border-color: var(--crimson);
 }
 
 .choice-option {

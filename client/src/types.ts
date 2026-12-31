@@ -22,12 +22,12 @@ export interface EstimateRequest {
   variantId?: string;
   registrationYear?: number;
   kmDriven?: number;
-  owners: number;
-  registeredIn: 'delhi_ncr' | 'other_state';
-  accident: 'none' | 'minor' | 'major';
-  serviceHistory: 'full' | 'partial' | 'none';
-  insuranceValid: boolean;
-  condition: Record<Part, Rating>;
+  owners?: number;
+  registeredIn?: 'delhi_ncr' | 'other_state';
+  accident?: 'none' | 'minor' | 'major';
+  serviceHistory?: 'full' | 'partial' | 'none';
+  insuranceValid?: boolean;
+  condition: Partial<Record<Part, Rating>>;
 }
 
 export interface PriceRange {

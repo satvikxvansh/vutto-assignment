@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findVariant } from '../src/catalog.js';
+import { findVariant, onRoadPrice } from '../src/catalog.js';
 import { estimatePrice } from '../src/pricing/engine.js';
 import type { BikeDetails } from '../src/pricing/types.js';
 
@@ -84,6 +84,15 @@ describe('selling price', () => {
     expect(sell({ accident: 'major' })).toBeLessThan(sell({ accident: 'minor' }));
     expect(sell({ serviceHistory: 'full' })).toBeGreaterThan(sell());
     expect(sell({ serviceHistory: 'none' })).toBeLessThan(sell());
+  });
+
+  it('stays at least 10% below the price of a new one, and shows the cap', () => {
+    const newPrice = onRoadPrice(findVariant('re-bullet-350-standard')!.variant);
+    const { sellingPrice, breakdown } = price({ registrationYear: YEAR, kmDriven: 0 }, 're-bullet-350-standard');
+    expect(sellingPrice.value).toBe(Math.round((newPrice * 0.9) / 500) * 500);
+    expect(sellingPrice.high).toBeLessThan(newPrice);
+    expect(breakdown.market.find((l) => l.id === 'new_price_cap')?.amount).toBeLessThan(0);
+    expect(price().breakdown.market.some((l) => l.id === 'new_price_cap')).toBe(false);
   });
 
   it('is not changed by things Vutto fixes before selling', () => {

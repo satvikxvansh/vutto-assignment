@@ -157,6 +157,18 @@ describe('POST /estimates', () => {
   });
 });
 
+describe('a body that is not a JSON object', () => {
+  it.each(['[]', 'null', '"text"'])('rejects %s', async (body) => {
+    const res = await request(app)
+      .post('/api/v1/estimates')
+      .set('Authorization', `Bearer ${await logIn()}`)
+      .set('Content-Type', 'application/json')
+      .send(body);
+    expect(res.status).toBe(400);
+    expect(res.body.error).toEqual({ code: 'INVALID_JSON', message: 'The request body must be a JSON object.' });
+  });
+});
+
 describe('CORS', () => {
   it('only allows the client site', async () => {
     const res = await request(app).get('/api/v1/health').set('Origin', 'https://other.example');

@@ -14,14 +14,8 @@ const RATINGS: Option<Rating>[] = [
   { value: 'poor', label: 'Poor' },
 ];
 
-const DEFAULTS: EstimateRequest = {
-  owners: 1,
-  registeredIn: 'delhi_ncr',
-  accident: 'none',
-  serviceHistory: 'partial',
-  insuranceValid: true,
-  condition: { engine: 'good', tyres: 'good', brakes: 'good', body: 'good' },
-};
+/** Nothing is chosen in advance, so a skipped question can't raise the price unnoticed. */
+const EMPTY_BIKE: EstimateRequest = { condition: {} };
 
 interface Props {
   catalog: Catalog;
@@ -35,7 +29,7 @@ interface Props {
 export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }: Props) {
   const [makeId, setMakeId] = useState('');
   const [modelId, setModelId] = useState('');
-  const [bike, setBike] = useState(DEFAULTS);
+  const [bike, setBike] = useState(EMPTY_BIKE);
   const formRef = useRef<HTMLFormElement>(null);
 
   const make = catalog.makes.find((m) => m.id === makeId);
@@ -50,7 +44,9 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
   };
 
   useEffect(() => {
-    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    formRef.current
+      ?.querySelector<HTMLElement>('.control[aria-invalid="true"], [role="radiogroup"][aria-invalid="true"] input')
+      ?.focus();
   }, [fieldErrors]);
 
   const handleSubmit = (event: FormEvent) => {
@@ -67,7 +63,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
           label="Make"
           value={makeId}
           options={catalog.makes.map((m) => ({ value: m.id, label: m.name }))}
-          error={makeId ? undefined : fieldErrors.variantId}
+          error={fieldErrors.variantId}
           onChange={(id) => {
             setMakeId(id);
             setModelId('');
@@ -79,7 +75,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
           value={modelId}
           disabled={!make}
           options={make?.models.map((m) => ({ value: m.id, label: m.name })) ?? []}
-          error={makeId && !modelId ? fieldErrors.variantId : undefined}
+          error={makeId ? fieldErrors.variantId : undefined}
           onChange={(id) => {
             const newModel = make?.models.find((m) => m.id === id);
             const onlyVariant = newModel?.variants.length === 1 ? newModel.variants[0]?.id : undefined;
@@ -131,6 +127,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
             { value: 3, label: '3' },
             { value: 4, label: '4 or more' },
           ]}
+          error={fieldErrors.owners}
           onChange={(owners) => update({ owners })}
         />
         <Choice
@@ -140,6 +137,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
             { value: 'delhi_ncr', label: 'Delhi NCR' },
             { value: 'other_state', label: 'Elsewhere' },
           ]}
+          error={fieldErrors.registeredIn}
           onChange={(registeredIn) => update({ registeredIn })}
         />
       </div>
@@ -153,6 +151,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
             { value: 'minor', label: 'Minor' },
             { value: 'major', label: 'Major' },
           ]}
+          error={fieldErrors.accident}
           onChange={(accident) => update({ accident })}
         />
         <Choice
@@ -163,15 +162,17 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
             { value: 'partial', label: 'Partial' },
             { value: 'none', label: 'None' },
           ]}
+          error={fieldErrors.serviceHistory}
           onChange={(serviceHistory) => update({ serviceHistory })}
         />
         <Choice
           label="Insurance"
-          value={bike.insuranceValid ? 'valid' : 'expired'}
+          value={bike.insuranceValid === undefined ? undefined : bike.insuranceValid ? 'valid' : 'expired'}
           options={[
             { value: 'valid', label: 'Valid' },
             { value: 'expired', label: 'Expired' },
           ]}
+          error={fieldErrors.insuranceValid}
           onChange={(value) => update({ insuranceValid: value === 'valid' })}
         />
       </div>
@@ -185,6 +186,7 @@ export function BikeForm({ catalog, fieldErrors, isPricing, onChange, onSubmit }
             label={part.label}
             value={bike.condition[part.value]}
             options={RATINGS}
+            error={fieldErrors[`condition.${part.value}`]}
             onChange={(rating) => update({ condition: { ...bike.condition, [part.value]: rating } })}
           />
         ))}
@@ -209,8 +211,10 @@ interface FieldProps {
   children: (aria: { id: string; 'aria-invalid': boolean; 'aria-describedby': string }) => ReactNode;
 }
 
+const fieldId = (label: string) => `field-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+
 function Field({ label, hint, error, children }: FieldProps) {
-  const id = `field-${label.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+  const id = fieldId(label);
   return (
     <div className="field">
       <label className="field-label" htmlFor={id}>
@@ -236,7 +240,8 @@ interface SelectFieldProps {
 
 function SelectField({ label, hint, value, options, disabled, error, onChange }: SelectFieldProps) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    // Every option is valid, so choosing one clears the error.
+    <Field label={label} hint={hint} error={value ? undefined : error}>
       {(aria) => (
         <select
           {...aria}
@@ -261,17 +266,25 @@ function SelectField({ label, hint, value, options, disabled, error, onChange }:
 
 interface ChoiceProps<T> {
   label: string;
-  value: T;
+  value: T | undefined;
   options: Option<T>[];
+  error?: string;
   /** Puts the label beside the options instead of above them. */
   inline?: boolean;
   onChange: (value: T) => void;
 }
 
 /** A row of radio buttons shown as one pill-shaped control. */
-function Choice<T extends string | number>({ label, value, options, inline, onChange }: ChoiceProps<T>) {
+function Choice<T extends string | number>({ label, value, options, error, inline, onChange }: ChoiceProps<T>) {
+  const noteId = `${fieldId(label)}-note`;
+  const shownError = value === undefined ? error : undefined;
   return (
-    <fieldset className={inline ? 'choice choice-inline' : 'choice'}>
+    <fieldset
+      className={inline ? 'choice choice-inline' : 'choice'}
+      role="radiogroup"
+      aria-invalid={Boolean(shownError)}
+      aria-describedby={shownError && noteId}
+    >
       <legend className="field-label">{label}</legend>
       <div className="choice-options">
         {options.map((option) => (
@@ -286,6 +299,11 @@ function Choice<T extends string | number>({ label, value, options, inline, onCh
           </label>
         ))}
       </div>
+      {shownError && (
+        <span id={noteId} className="field-error">
+          {shownError}
+        </span>
+      )}
     </fieldset>
   );
 }

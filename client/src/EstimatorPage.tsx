@@ -16,6 +16,7 @@ export function EstimatorPage({ token, onSessionExpired }: Props) {
   const [isPricing, setIsPricing] = useState(false);
   /** True when the form no longer matches the price on screen. */
   const [isOutdated, setIsOutdated] = useState(false);
+  const changedWhilePricing = useRef(false);
   const resultRef = useRef<HTMLElement>(null);
 
   const handleError = (caught: unknown) => {
@@ -32,11 +33,12 @@ export function EstimatorPage({ token, onSessionExpired }: Props) {
   useEffect(loadCatalog, [loadCatalog]);
 
   const handleSubmit = async (bike: EstimateRequest) => {
+    changedWhilePricing.current = false;
     setIsPricing(true);
     setError(null);
     try {
       setEstimate(await getEstimate(token, bike));
-      setIsOutdated(false);
+      setIsOutdated(changedWhilePricing.current);
       // The button is at the end of a long form, so bring the price into view.
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'start' }));
     } catch (caught) {
@@ -72,7 +74,10 @@ export function EstimatorPage({ token, onSessionExpired }: Props) {
         catalog={catalog}
         fieldErrors={error?.fields ?? {}}
         isPricing={isPricing}
-        onChange={() => setIsOutdated(true)}
+        onChange={() => {
+          changedWhilePricing.current = true;
+          setIsOutdated(true);
+        }}
         onSubmit={handleSubmit}
       />
       <section className="result" ref={resultRef} aria-live="polite" aria-label="Price">

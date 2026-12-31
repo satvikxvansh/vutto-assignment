@@ -27,6 +27,12 @@ export const KM = {
   maxLoss: 0.2,
 };
 
+/**
+ * Assumption: above this share of the new price, a buyer would rather have a new bike.
+ * Every listing is below it for at least one variant of its model.
+ */
+export const MAX_SHARE_OF_NEW_PRICE = 0.9;
+
 /** Assumption: only one listing had a second owner. Index 0 is the first owner, 3 is "4 or more". */
 export const OWNER_FACTORS = [1, 0.95, 0.88, 0.8];
 

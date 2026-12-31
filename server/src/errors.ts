@@ -6,6 +6,8 @@ interface ErrorBody {
   error: { code: string; message: string; fields?: Record<string, string> };
 }
 
+const INVALID_BODY = { code: 'INVALID_JSON', message: 'The request body must be a JSON object.' };
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -23,7 +25,10 @@ export const notFound: RequestHandler = () => {
 export const handleErrors: ErrorRequestHandler = (error, _req, res, _next) => {
   const send = (status: number, body: ErrorBody['error']) => res.status(status).json({ error: body });
 
-  if (error instanceof ZodError) {
+  if (error instanceof ZodError && error.issues[0]?.path.length === 0) {
+    // The body is valid JSON but not an object, such as a list.
+    send(400, INVALID_BODY);
+  } else if (error instanceof ZodError) {
     const fields: Record<string, string> = {};
     for (const issue of error.issues) {
       fields[issue.path.join('.')] ??= issue.message;
@@ -32,7 +37,7 @@ export const handleErrors: ErrorRequestHandler = (error, _req, res, _next) => {
   } else if (error instanceof ApiError) {
     send(error.status, { code: error.code, message: error.message });
   } else if (error.type === 'entity.parse.failed') {
-    send(400, { code: 'INVALID_JSON', message: 'The request is not valid JSON.' });
+    send(400, INVALID_BODY);
   } else if (error.type === 'entity.too.large') {
     send(413, { code: 'TOO_LARGE', message: 'The request is too large.' });
   } else {
