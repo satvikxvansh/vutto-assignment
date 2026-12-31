@@ -61,9 +61,16 @@ describe('selling price', () => {
   it('falls with km, within limits', () => {
     expect(sell({ kmDriven: 60_000 })).toBeLessThan(sell());
     expect(sell({ kmDriven: 190_000 })).toBe(sell({ kmDriven: 200_000 }));
-    expect(sell({ registrationYear: 2017, kmDriven: 0 })).toBe(
+    expect(sell({ registrationYear: 2017, kmDriven: 16_000 })).toBe(
       sell({ registrationYear: 2017, kmDriven: 20_000 }),
     );
+  });
+
+  it('adds nothing for low km when the odometer reading is doubtful', () => {
+    const hasKmLine = (kmDriven: number) => price({ kmDriven }).breakdown.market.some((l) => l.id === 'km');
+    expect(hasKmLine(10_000)).toBe(true);
+    expect(hasKmLine(2_000)).toBe(false);
+    expect(sell({ kmDriven: 2_000 })).toBeLessThan(sell({ kmDriven: 10_000 }));
   });
 
   it('falls with each extra owner', () => {

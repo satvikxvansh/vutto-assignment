@@ -27,7 +27,8 @@ export function estimatePrice(entry: CatalogEntry, bike: BikeDetails, currentYea
   const warnings = findWarnings(bike, age);
   const rangePercent = getRangePercent(age, warnings.length);
 
-  const market = getMarketLines(entry, bike, age);
+  const isKmDoubtful = warnings.some((warning) => warning.code === 'low_km');
+  const market = getMarketLines(entry, bike, age, isKmDoubtful);
   const sellingPrice = getRange(total(market), rangePercent);
 
   const costs = getCostLines(entry.model.segment, bike, sellingPrice.value);
@@ -52,7 +53,12 @@ export function estimatePrice(entry: CatalogEntry, bike: BikeDetails, currentYea
   };
 }
 
-function getMarketLines({ model, variant }: CatalogEntry, bike: BikeDetails, age: number): BreakdownLine[] {
+function getMarketLines(
+  { model, variant }: CatalogEntry,
+  bike: BikeDetails,
+  age: number,
+  isKmDoubtful: boolean,
+): BreakdownLine[] {
   // Registration happens through the year, so a bike is on average half a year younger than its age.
   const expectedKm = Math.max(age - 0.5, 0.5) * KM.expectedPerYear[model.segment];
   const kmChange = (KM.changePer10kKm * (expectedKm - bike.kmDriven)) / 10_000;
@@ -62,12 +68,13 @@ function getMarketLines({ model, variant }: CatalogEntry, bike: BikeDetails, age
       id: 'age',
       label: age === 0 ? 'Age: under a year' : `Age: ${age} ${age === 1 ? 'year' : 'years'}`,
       factor: AGE.firstYear * AGE.eachLaterYear ** age,
-      detail: `${percentOff(AGE.firstYear)} as soon as it is used, then ${percentOff(AGE.eachLaterYear)} each year.`,
+      detail: `A bike loses ${percentOff(AGE.firstYear)} once it is used, then ${percentOff(AGE.eachLaterYear)} each year.`,
     },
     {
       id: 'km',
       label: `Distance: ${formatNumber(bike.kmDriven)} km`,
-      factor: 1 + clamp(kmChange, -KM.maxLoss, KM.maxGain),
+      // Never pay extra for a low reading that may be false.
+      factor: 1 + clamp(kmChange, -KM.maxLoss, isKmDoubtful ? 0 : KM.maxGain),
       detail: `About ${formatNumber(expectedKm)} km is normal for this type of bike at this age.`,
     },
     {
